@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  recipe-bot:
+    build:
+      context: ..
+      dockerfile: telegram_bot/Dockerfile
+    environment:
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+    volumes:
+      - ./users.pickle:/app/users.pickle
+      - ../processed_data:/app/processed_data
+      - ../logs:/app/logs
+      - ../MealRec+H:/app/MealRec+H
+    restart: unless-stopped 
